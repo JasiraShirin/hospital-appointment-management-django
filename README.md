@@ -80,4 +80,5 @@ Health articles are in `frontend/articles.py`.
 ## Notes
 
 - `DEBUG` is on and the secret key is the default one. This is fine for a local demo, but both must be changed before hosting the project anywhere real.
-- Admin passwords are stored in plain text, which is acceptable for a demo only.
+- Admin passwords are hashed with Django's PBKDF2 hasher, never stored in plain text.
+- The admin area uses a simple session-based login written for this demo, rather than Django's built-in user system.
