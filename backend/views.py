@@ -1,8 +1,28 @@
 # from urllib import request
 
 from django.shortcuts import render,redirect,get_object_or_404
+from django.contrib.auth.hashers import make_password, check_password, identify_hasher
 from .models import userdata,doctor
 from frontend.models import contacts,appointments
+
+def password_matches(user, raw_password):
+   """Check a password against the stored hash.
+
+   Accounts created before passwords were hashed still hold plain text; they
+   are accepted once and upgraded to a hash on the spot.
+   """
+   if not raw_password:
+      return False
+   try:
+      identify_hasher(user.password)
+   except ValueError:
+      if user.password == raw_password:
+         user.password = make_password(raw_password)
+         user.save(update_fields=['password'])
+         return True
+      return False
+   return check_password(raw_password, user.password)
+
 
 # Create your views here.
 def register(request):
@@ -14,7 +34,7 @@ def register(request):
      if userdata.objects.filter(name=name).exists():
       return render(request,'register.html', {'error' : 'username already taken! Please choose another one.'})
      
-     userdata.objects.create(name=name,email=email,password=password)
+     userdata.objects.create(name=name,email=email,password=make_password(password))
 
      return render(request,'login.html',{'msg' : 'Registration successful! Please login'})
     return render(request,'register.html')
@@ -25,14 +45,13 @@ def login(request):
        name = request.POST.get("name")
        password = request.POST.get("password")
 
-       try:
-        users = userdata.objects.get(name=name,password=password)
-        request.session['user_id'] = users.id
-        request.session['user_name'] = users.name
-        request.session['user_email'] = users.email
-        return redirect('dashboard')
-       except userdata.DoesNotExist:
-            return render(request,'login.html',{'error' : 'Invalid username or password! Please try again.'})  
+       users = userdata.objects.filter(name=name).first()
+       if users is not None and password_matches(users, password):
+           request.session['user_id'] = users.id
+           request.session['user_name'] = users.name
+           request.session['user_email'] = users.email
+           return redirect('dashboard')
+       return render(request,'login.html',{'error' : 'Invalid username or password! Please try again.'})
    return render(request,'login.html')
 
 def logout(request):
