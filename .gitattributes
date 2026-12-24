@@ -1,0 +1,5 @@
+# Third-party template assets: exclude from GitHub's language statistics
+frontend/static/css/** linguist-vendored
+frontend/static/js/** linguist-vendored
+frontend/static/fonts/** linguist-vendored
+frontend/static/style.css linguist-vendored

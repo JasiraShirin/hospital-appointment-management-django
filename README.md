@@ -82,3 +82,7 @@ Health articles are in `frontend/articles.py`.
 - `DEBUG` is on and the secret key is the default one. This is fine for a local demo, but both must be changed before hosting the project anywhere real.
 - Admin passwords are hashed with Django's PBKDF2 hasher, never stored in plain text.
 - The admin area uses a simple session-based login written for this demo, rather than Django's built-in user system.
+
+## Credits
+
+The visual design of the public website is based on the free **Mediplus** HTML template by WPThemesGrid (the original credit is kept in the header of `frontend/static/js/main.js`). The Django backend, database models, appointment booking, admin area and its theme, tests, and all page content were written for this project.
