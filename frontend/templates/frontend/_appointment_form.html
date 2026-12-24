@@ -1,0 +1,52 @@
+<form class="form" method="post" action="{% url 'appointment' %}">
+	{% csrf_token %}
+	{% if msg %}<p style="color:#1a7f37;font-weight:600;">{{ msg }}</p>{% endif %}
+	{% if error %}<p style="color:#d00;font-weight:600;">{{ error }}</p>{% endif %}
+	<div class="row">
+		<div class="col-lg-6 col-md-6 col-12">
+			<div class="form-group">
+				<input required name="name" type="text" placeholder="Full Name">
+			</div>
+		</div>
+		<div class="col-lg-6 col-md-6 col-12">
+			<div class="form-group">
+				<input required name="email" type="email" placeholder="Email Address">
+			</div>
+		</div>
+		<div class="col-lg-6 col-md-6 col-12">
+			<div class="form-group">
+				<input required name="phone" type="tel" placeholder="Mobile Number" pattern="(\+91[\-\s]?)?[6-9][0-9]{4}[\-\s]?[0-9]{5}" title="Please enter a valid 10-digit Indian mobile number">
+			</div>
+		</div>
+		<div class="col-lg-6 col-md-6 col-12">
+			<div class="form-group">
+				<select name="doctor" required>
+					<option value="">Select Doctor</option>
+					{% for d in doctors %}<option value="{{ d.id }}">{{ d.name }} - {{ d.specialization }}</option>{% endfor %}
+				</select>
+			</div>
+		</div>
+		<div class="col-lg-6 col-md-6 col-12">
+			<div class="form-group">
+				<input type="text" name="date" placeholder="Preferred Date" id="datepicker" autocomplete="off" required>
+			</div>
+		</div>
+		<div class="col-lg-12 col-md-12 col-12">
+			<div class="form-group">
+				<textarea name="message" placeholder="Briefly describe your health concern (optional)"></textarea>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-5 col-md-4 col-12">
+			<div class="form-group">
+				<div class="button">
+					<button type="submit" class="btn">Book Appointment</button>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-7 col-md-8 col-12">
+			<p>Our team will call you on your mobile number to confirm your slot.</p>
+		</div>
+	</div>
+</form>

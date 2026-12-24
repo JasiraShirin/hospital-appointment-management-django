@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>.card-img-top{height:200px;object-fit:cover;}</style>
+
+<div class="container">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <h2 class="page-title mb-0">Doctors</h2>
+    <a href="{% url 'doctor' %}" class="btn btn-primary">Add Doctor</a>
+</div>
+
+<div class="row">
+    {% for doctor in doctors %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <a href="{% url 'doctordetailsfull' doctor.id %}"> {% if doctor.image %}<img src="{{ doctor.image.url }}" class="card-img-top" alt="{{ doctor.name }}">{% else %}<div class="card-img-top text-center p-5">No photo</div>{% endif %}</a>
+           
+            <div class="card-body">
+                <h5 class="card-title text-center">{{ doctor.name }}</h5>
+                <p class="card-text text-center">{{ doctor.specialization }}</p>
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'edit' id=doctor.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a href="{% url 'delete' id=doctor.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                </div>
+              
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

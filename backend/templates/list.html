@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">Enquiries</h2>
+<p class="page-sub">Messages sent from the website contact form.</p>
+<table class="data-table">
+    <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Phone</th><th>Message</th></tr></thead>
+    <tbody>
+    {% for contact in contacts %}
+    <tr><td>{{ contact.name }}</td><td>{{ contact.email }}</td><td>{{ contact.subject }}</td><td>{{ contact.phone }}</td><td>{{ contact.message }}</td></tr>
+    {% empty %}
+    <tr><td colspan="5">No enquiries yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

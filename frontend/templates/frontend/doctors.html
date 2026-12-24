@@ -1,0 +1,63 @@
+
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Our Doctors | Mediplus Hospital{% endblock %}
+{% block content %}
+		<!-- Breadcrumbs -->
+		<div class="breadcrumbs overlay">
+			<div class="container">
+				<div class="bread-inner">
+					<div class="row">
+						<div class="col-12">
+							<h2>Doctors</h2>
+							<ul class="bread-list">
+								<li><a href="{% url 'index' %}">Home</a></li>
+								<li><i class="icofont-simple-right"></i></li>
+								<li class="active">Doctors</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Breadcrumbs -->
+
+
+		<!-- Start Doctors -->
+		<section class="doctors-list section">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="section-title">
+							<h2>Meet Our Expert Doctors</h2>
+							<img src="{% static 'img/section-img.png' %}" alt="#">
+							<p>Our experienced specialists are here to give you the best care. Choose your doctor and book an appointment in a minute.</p>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					{% for doctor in doctors %}
+					<div class="col-lg-4 col-md-6 col-12">
+						<div class="single-doctor">
+							<a href="{% url 'doctordetailsfull' doctor.id %}" class="doctor-photo">
+								{% if doctor.image %}<img src="{{ doctor.image.url }}" alt="{{ doctor.name }}">{% else %}<span class="no-photo"><i class="icofont-doctor"></i></span>{% endif %}
+							</a>
+							<div class="doctor-info">
+								<h4>{{ doctor.name }}</h4>
+								<p>{{ doctor.specialization }}</p>
+								<a href="{% url 'appointment' %}" class="btn">Book Appointment</a>
+							</div>
+						</div>
+					</div>
+					{% empty %}
+					<div class="col-12 text-center"><p>No doctors available right now.</p></div>
+					{% endfor %}
+				</div>
+			</div>
+		</section>
+		<!-- End Doctors -->
+
+		{% endblock %}
+
+		
+	

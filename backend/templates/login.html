@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mediplus Admin</title>
+    <link rel="icon" href="{% static 'img/favicon.png' %}">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'backend/admin.css' %}">
+</head>
+<body class="auth">
+    <form class="auth-card" method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <p class="brand">Medi<span>plus</span></p>
+        <h3>ADMIN LOGIN</h3>
+        {% if msg %}<p class="msg">{{ msg }}</p>{% endif %}
+        {% if error %}<p class="err">{{ error }}</p>{% endif %}
+        <input type="text" name="name" placeholder="User name" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">LOGIN</button>
+        <p class="alt">No account? <a href="{% url 'register' %}">Register</a></p>
+    </form>
+</body>
+</html>

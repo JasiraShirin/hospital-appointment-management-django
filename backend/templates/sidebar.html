@@ -1,0 +1,10 @@
+{% with page=request.resolver_match.url_name %}
+<div class="sidebar">
+    <h2>Medi<span>plus</span> Admin</h2>
+    <a href="{% url 'dashboard' %}" class="{% if page == 'dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{% url 'viewdoctors' %}" class="{% if page == 'viewdoctors' or page == 'doctor' or page == 'edit' or page == 'doctordetailsfull' %}active{% endif %}">Doctors</a>
+    <a href="{% url 'appointments' %}" class="{% if page == 'appointments' %}active{% endif %}">Appointments</a>
+    <a href="{% url 'list' %}" class="{% if page == 'list' %}active{% endif %}">Enquiries</a>
+    <a href="{% url 'index' %}" target="_blank">View Website &#8599;</a>
+</div>
+{% endwith %}

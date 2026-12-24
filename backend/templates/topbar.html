@@ -1,0 +1,7 @@
+<div class="topbar">
+    <strong>Kerala | INDIA</strong>
+    <div class="d-flex align-items-center">
+        <span class="me-3" style="color:#868686;">Hi, {{ request.session.user_name }}</span>
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+    </div>
+</div>

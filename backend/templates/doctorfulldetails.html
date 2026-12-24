@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+        <h2 class="page-title mb-4">Doctor Details</h2>
+        <div class="row g-4 detail-box">
+            <div class="col-md-4">
+                {% if liss.image %}<img src="{{ liss.image.url }}" class="img-fluid" alt="{{ liss.name }}">{% endif %}
+                
+            </div>
+            <div class="col-md-8">
+                <h4>{{ liss.name }}</h4>
+                <p><strong>Specialization:</strong> {{ liss.specialization }}</p>
+                <p><strong>Email:</strong> {{ liss.email }}</p>
+                <p><strong>Phone:</strong> {{ liss.phone }}</p>
+                <p><strong>Address:</strong> {{ liss.address }}</p>
+                <p><strong>Biography:</strong> {{ liss.biography }}</p>
+                <p><strong>Education:</strong> {{ liss.education }}</p>
+                <p><strong>Available Days and Time:</strong> {{ liss.available_daysandtime }}</p>
+                <a href="{% url 'viewdoctors' %}"><button class="btn btn-primary">Back to list</button></a>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+{% endblock %}
+

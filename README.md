@@ -1,11 +1,51 @@
-# Mediplus - Hospital Appointment Management (demo project)
+# Mediplus - Hospital Appointment Management
 
-A Django demo website for a hospital, with a public site and an admin area.
+A Django website for a hospital, with a public site where patients can find doctors and book appointments online, and an admin area where staff manage doctors, appointments and enquiries.
 
-**Public site:** home, doctors, services, health blog, contact, and online appointment booking.
-**Admin area:** login, dashboard, add/edit/delete doctors, view appointments and contact enquiries.
+> **Demo project.** The hospital name, phone number, address, fees, statistics and health articles are sample content. Photos are stock images.
 
-> This is a demo project with sample content (hospital name, phone number, address, fees and articles are placeholders).
+## Screenshots
+
+### Public website
+
+| Home | Doctors |
+|------|---------|
+| ![Home page](docs/screenshots/home.png) | ![Doctors page](docs/screenshots/doctors.png) |
+
+| Book an appointment | Health blog |
+|---------------------|-------------|
+| ![Appointment page](docs/screenshots/appointment.png) | ![Blog article](docs/screenshots/blog.png) |
+
+### Admin area
+
+| Login | Dashboard |
+|-------|-----------|
+| ![Admin login](docs/screenshots/admin-login.png) | ![Admin dashboard](docs/screenshots/admin-dashboard.png) |
+
+![Manage doctors](docs/screenshots/admin-doctors.png)
+
+## Features
+
+**Public website**
+- Home page with hospital information, services, consultation fees and latest health articles
+- Doctors directory with photos and specialities
+- Online appointment booking (choose a doctor and a preferred date)
+- Services page, contact form and health blog
+- Sample content set in an Indian context (Kochi, Kerala; IST timings; fees in rupees)
+
+**Admin area**
+- Register and login for staff
+- Dashboard with live counts of doctors, appointments and enquiries
+- Add, edit and delete doctors (with photo upload)
+- View all appointments booked from the website
+- View enquiries sent through the contact form
+
+## Tech stack
+
+- Python 3 and Django 5.2
+- SQLite database
+- HTML, CSS and JavaScript (jQuery) with a custom blue and navy theme
+- Bootstrap (admin area)
 
 ## Run locally
 
@@ -15,16 +55,9 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Then open:
+Then open http://127.0.0.1:8000/hh for the website, or http://127.0.0.1:8000/ to register an admin account for the admin area.
 
-| Page | URL |
-|------|-----|
-| Public home | http://127.0.0.1:8000/hh |
-| Admin register (create your admin account first) | http://127.0.0.1:8000/ |
-| Admin login | http://127.0.0.1:8000/ll |
-| Admin dashboard | http://127.0.0.1:8000/oo |
-
-Add a doctor from the admin dashboard so the doctors page and the appointment form have someone to show.
+The database starts empty. Register an admin, log in, and add a doctor from the dashboard so the doctors page and the appointment form have someone to show.
 
 ## Run the tests
 
@@ -32,11 +65,19 @@ Add a doctor from the admin dashboard so the doctors page and the appointment fo
 python manage.py test
 ```
 
-## Editing hospital details
+## Project structure
 
-Name, phone, email and address shown across the site are set in `frontend/context.py`.
+```
+backend/     Admin area: models, views, templates and admin theme
+frontend/    Public website: pages, appointment and contact forms, static files
+project/     Django settings and URL configuration
+docs/        Screenshots used in this README
+```
+
+Hospital details shown across the site (name, phone, email, address) are set in `frontend/context.py`.
 Health articles are in `frontend/articles.py`.
 
-## Note
+## Notes
 
-`DEBUG` is on and the secret key is the default one, which is fine for a local demo but must be changed before hosting this anywhere real.
+- `DEBUG` is on and the secret key is the default one. This is fine for a local demo, but both must be changed before hosting the project anywhere real.
+- Admin passwords are stored in plain text, which is acceptable for a demo only.

@@ -1,0 +1,94 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}{{ article.title }} | Mediplus Hospital{% endblock %}
+{% block content %}
+		<!-- Breadcrumbs -->
+		<div class="breadcrumbs overlay">
+			<div class="container">
+				<div class="bread-inner">
+					<div class="row">
+						<div class="col-12">
+							<h2>Health Blog</h2>
+							<ul class="bread-list">
+								<li><a href="{% url 'index' %}">Home</a></li>
+								<li><i class="icofont-simple-right"></i></li>
+								<li class="active">Health Blog</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Breadcrumbs -->
+
+		<!-- Single News -->
+		<section class="news-single section">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-8 col-12">
+						<div class="single-main">
+							<div class="news-head">
+								<img src="{% static article.image %}" alt="{{ article.title }}">
+							</div>
+							<h1 class="news-title">{{ article.title }}</h1>
+							<div class="meta">
+								<div class="meta-left">
+									<span class="author"><i class="fa fa-user-md"></i> Mediplus Medical Team</span>
+									<span class="date"><i class="fa fa-clock-o"></i>{{ article.date }}</span>
+								</div>
+								<div class="meta-right">
+									<span class="views"><i class="fa fa-tag"></i>{{ article.category }}</span>
+								</div>
+							</div>
+							<div class="news-text">
+								{% for sec in article.sections %}
+									{% if sec.heading %}<h3 style="margin:28px 0 12px;color:#2C2D3F;font-weight:600;">{{ sec.heading }}</h3>{% endif %}
+									{% for para in sec.paragraphs %}<p>{{ para }}</p>{% endfor %}
+									{% if sec.tips %}
+										{% if sec.ordered %}<ol style="padding-left:20px;margin-bottom:18px;">{% else %}<ul style="padding-left:20px;margin-bottom:18px;list-style:disc;">{% endif %}
+										{% for tip in sec.tips %}<li style="margin-bottom:8px;">{{ tip }}</li>{% endfor %}
+										{% if sec.ordered %}</ol>{% else %}</ul>{% endif %}
+									{% endif %}
+									{% if sec.quote %}<blockquote class="overlay"><p>{{ sec.quote }}</p></blockquote>{% endif %}
+								{% endfor %}
+								<p style="margin-top:24px;font-size:14px;color:#868686;"><em>This article is for general awareness and is not a substitute for medical advice. Please consult a doctor for your specific health concerns.</em></p>
+							</div>
+							<div class="blog-bottom">
+								<a href="{% url 'appointment' %}" class="btn">Book an Appointment</a>
+								<ul class="prev-next">
+									{% if prev_article %}<li class="prev"><a href="{% url 'article' prev_article.slug %}" title="{{ prev_article.title }}"><i class="fa fa-angle-double-left"></i></a></li>{% endif %}
+									{% if next_article %}<li class="next"><a href="{% url 'article' next_article.slug %}" title="{{ next_article.title }}"><i class="fa fa-angle-double-right"></i></a></li>{% endif %}
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-4 col-12">
+						<div class="main-sidebar">
+							<div class="single-widget recent-post">
+								<h3 class="title">Latest Articles</h3>
+								{% for a in articles %}
+								<div class="single-post">
+									<div class="image">
+										<img src="{% static a.thumb %}" alt="{{ a.title }}">
+									</div>
+									<div class="content">
+										<h5><a href="{% url 'article' a.slug %}">{{ a.title }}</a></h5>
+										<ul class="comment">
+											<li><i class="fa fa-calendar" aria-hidden="true"></i>{{ a.date }}</li>
+										</ul>
+									</div>
+								</div>
+								{% endfor %}
+							</div>
+							<div class="single-widget category">
+								<h3 class="title">Need to See a Doctor?</h3>
+								<p style="margin-bottom:18px;">Book an appointment with one of our experienced specialists. Emergency? Call <strong>{{ site.phone }}</strong>.</p>
+								<a href="{% url 'doctors' %}" class="btn">Meet Our Doctors</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!--/ End Single News -->
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">Welcome, {{ user }}</h2>
+<p class="page-sub">Manage your doctors, appointments and enquiries from here.</p>
+<div class="row g-4">
+    <div class="col-md-4"><a class="stat-card" href="{% url 'viewdoctors' %}"><div class="num">{{ doctor_count }}</div><div class="lbl">Doctors</div></a></div>
+    <div class="col-md-4"><a class="stat-card" href="{% url 'appointments' %}"><div class="num">{{ appointment_count }}</div><div class="lbl">Appointments</div></a></div>
+    <div class="col-md-4"><a class="stat-card" href="{% url 'list' %}"><div class="num">{{ enquiry_count }}</div><div class="lbl">Enquiries</div></a></div>
+</div>
+{% endblock %}
